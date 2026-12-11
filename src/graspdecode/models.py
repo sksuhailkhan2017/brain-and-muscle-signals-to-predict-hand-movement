@@ -19,10 +19,10 @@ def build_model(name: str, representation: str, seed: int):
         'lda': (LinearDiscriminantAnalysis(solver='lsqr'), {'clf__shrinkage':[None,'auto']}),
         'qda': (QuadraticDiscriminantAnalysis(), {'clf__reg_param':[.1,.5]}),
         'gnb': (GaussianNB(), {'clf__var_smoothing':[1e-9,1e-7]}),
-        'knn': (KNeighborsClassifier(n_jobs=1), {'clf__n_neighbors':[5,15]}),
+        'knn': (KNeighborsClassifier(n_neighbors=15, n_jobs=-1), {}),
         'tree': (DecisionTreeClassifier(random_state=seed), {'clf__max_depth':[8,16]}),
-        'rf': (RandomForestClassifier(n_estimators=50,random_state=seed,n_jobs=1), {'clf__max_depth':[12,None]}),
-        'mlp': (MLPClassifier(hidden_layer_sizes=(32,),max_iter=300,random_state=seed), {'clf__alpha':[.001,.01]}),
+        'rf': (RandomForestClassifier(n_estimators=50, max_depth=12, random_state=seed, n_jobs=-1), {}),
+        'mlp': (MLPClassifier(hidden_layer_sizes=(32,), alpha=1e-3, early_stopping=True, max_iter=100, random_state=seed), {}),
         'majority': (DummyClassifier(strategy='most_frequent'), {}),
     }
     clf, grid = models[name]
