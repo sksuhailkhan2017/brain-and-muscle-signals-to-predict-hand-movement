@@ -36,7 +36,7 @@ Luciw MD, Jarocka E, Edin BB. Multi-channel EEG recordings during 3,936 grasp an
 
 ## Setup:
 Python 3.13.14
-Requires Python 3.11 or newer (tested on Python <exact version from `py --version`>).
+Requires Python 3.11 or newer
 
 ```powershell
 python -m venv venv
@@ -56,17 +56,32 @@ Then set `data_root` in `configs/default.yaml` to the same folder.
 
 
 
-## how to run
-TBD
+## How to run
+Run from the repository folder, inside the activated environment.
 
-## results
-TBD
+```powershell
+pip install -e .
+python scripts/download_data.py data/raw
+python scripts/build_features.py data/raw data/features.parquet
+python scripts/run_experiments.py --jobs -1
+python scripts/make_figures.py
+python scripts/analyze_covariance.py
+```
 
-## respository layout
-TBD
+`configs/experiments.yaml` sets `data_root: data`, so the scripts read `data/features.parquet`.
 
-## runtime and hardware
-TBD
+## Results
+Balanced accuracy on a person the model has never seen (mean of 12 people, guessing = 16.7%):
+MLP 54.4, LDA 53.9 (no significant difference, p = 0.68). EEG only 19.2, EMG only 52.6, both 53.9.
+All scores are in `results/tables/scores.csv`; figures are in `results/figures/`.
+
+## Repository layout
+- `src/graspdecode/`: loading (io), stage labels (labels), windows, features, splits, models, evaluation, plots
+- `scripts/`: download, feature building, experiments, figures, covariance analysis
+- `tests/`: unit tests on synthetic data (`make_synthetic_features.py` creates it)
+
+## Runtime and hardware
+Feature table: about 4 minutes. All 139 experiments: about 75 minutes on 8 CPU cores and 16 GB RAM.
 
 ## team
 **Suhail Khan** and **Toqa Alshwatreh** (Toronto Metropolitan University, DS8002 Machine
